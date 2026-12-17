@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ink: #0B0D14;
+  --color-surface: #131724;
+  --color-line: #242A3D;
+  --color-bone: #EDE8DC;
+  --color-muted: #9AA0B4;
+  --color-amber: #F2B84B;
+  --color-teal: #3FD0C9;
+  --color-violet: #8B7CFF;
+  --color-coral: #FF6B5E;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  /* Subtle observatory grid & low-contrast film texture (inline SVG noise, zero network) */
+  body {
+    background-color: var(--color-ink);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(242, 184, 75, 0.05), transparent),
+      linear-gradient(to right, rgba(36, 42, 61, 0.16) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(36, 42, 61, 0.16) 1px, transparent 1px);
+    background-size: 100% 100%, 48px 48px, 48px 48px;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes kairos-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.kairos-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.kairos-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(237, 232, 220, 0.06), transparent);
+  animation: kairos-shimmer 1.6s infinite;
+}
+
+@keyframes kairos-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.kairos-shake {
+  animation: kairos-shake 0.3s ease-in-out;
+}
+
+@keyframes kairos-amber-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(242, 184, 75, 0.65);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(242, 184, 75, 0);
+  }
+}
+
+.kairos-amber-pulse {
+  animation: kairos-amber-pulse 0.7s ease-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .kairos-shimmer::after,
+  .kairos-shake,
+  .kairos-amber-pulse {
+    animation: none !important;
+  }
+}
